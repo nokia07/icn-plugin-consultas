@@ -1,0 +1,94 @@
+<div class="ecmCenterPane" 
+	data-dojo-attach-point="containerNode"
+	data-dojo-props="gutters:true, liveSplitters:true">
+  <div data-dojo-type="idx/layout/BorderContainer"
+       data-dojo-attach-point="container"
+       class="contentPane"
+       data-dojo-props="gutters:false, design:'headline', liveSplitters:true"
+       region="center" id="borderContainer">
+
+    <!-- Menú lateral izquierdo -->
+    <!-- <div data-dojo-type="portalUpICNDojo/widget/menu/TreeMenu"
+         data-dojo-attach-point="portalUpMenuWidget"
+         data-dojo-props="region:'leading', splitter:true"
+         style="width: 15%;"></div> -->
+
+    <!-- Contenedor lateral derecho -->
+    <div data-dojo-type="dijit/layout/BorderContainer"
+         data-dojo-props="region:'center', gutters:true, liveSplitters:true">
+         
+         <!-- Barra de búsqueda superior -->
+    	<div data-dojo-type="dijit/layout/ContentPane" 
+         data-dojo-props="region:'top'" 
+         style="padding:10px;">
+
+	      <div class="searchRow">
+	        <label for="tipoId">Tipo de identificación:</label>
+	        <select data-dojo-type="dijit/form/Select" id="tipoId" name="tipoId" style="width:200px;">
+	          <option value="CC">Cédula de ciudadanía</option>
+	          <option value="CE">Cédula de extranjería</option>
+	          <option value="PAS">Pasaporte</option>
+	          <option value="TI">Tarjeta de Identidad</option>
+	          <option value="RCN">Registro Civil</option>
+	          <option value="NUIP">Número Único de Identificación</option>
+	          <option value="CD">Carnet Diplomático</option>
+	          <option value="ASI">Adulto Sin Identificación</option>
+	          <option value="FI">Fideicomiso</option>
+	          <option value="MSI">Menor Sin Identificación</option>
+	          <option value="NIT">NIT</option>
+	          <option value="RM">Registro Mercantil</option>
+	          <option value="SE">Sociedad Extranjera sin NIT en Colombia</option>
+	          <option value="PT">Permiso Temporal</option>
+	          <option value="PE">Permiso Especial de Permanencia</option>
+	        </select>
+	
+	        <label for="numId">Número de identificación:</label>
+	        <input data-dojo-type="dijit/form/TextBox" id="numId" name="numId" style="width:200px;">
+	
+	        <button data-dojo-type="dijit/form/Button"
+	         data-dojo-attach-point="btnBuscar"
+	         type="button" id="btnBuscar">Buscar</button>
+	      </div>
+	
+	    </div>
+
+		<!-- Cuerpo: dos columnas -->
+	    <div data-dojo-type="dijit/layout/BorderContainer" 
+	         data-dojo-props="region:'center', design:'sidebar', gutters:true, liveSplitters:true">
+	
+	      <!-- Columna izquierda -->
+	      <div data-dojo-type="dijit/layout/BorderContainer" 
+	           data-dojo-props="region:'leading', splitter:true" 
+	           style="width: 300px;">
+	
+	        <!-- Panel superior: Tree -->
+	        <div class="treePanel" data-dojo-type="dijit/layout/ContentPane" 
+	             data-dojo-props="region:'center'" class="card">
+	          <h3>Árbol de Documentos</h3>
+	          <div id="treeNode" class="treeContainer" data-dojo-attach-point="treeNode"></div>
+	        </div>
+	
+	        <!-- Panel inferior: Propiedades -->
+	        <div data-dojo-type="dijit/layout/ContentPane" 
+	             data-dojo-props="region:'bottom', splitter:true" 
+	             style="height:150px;" class="card">
+				<div data-dojo-attach-point="gridNode" style="width:100%; height:100%;"></div>
+	        </div>
+	      </div>
+	
+	      <!-- Columna derecha: Visor -->
+	      <div data-dojo-type="dijit/layout/ContentPane" 
+	           data-dojo-props="region:'center'" class="card">
+	        <div id="viewerContainer" style="width:100%; height:100%; border:1px solid #ccc;">
+			</div>
+	      </div>
+		</div>      
+
+    </div>
+    <!-- 🔹 Overlay de Loading -->
+    <div data-dojo-attach-point="loadingNode" class="loadingHidden">
+      <div class="spinner"></div>
+      <div class="loadingText">Cargando, por favor espere...</div>
+    </div>
+  </div>
+</div>

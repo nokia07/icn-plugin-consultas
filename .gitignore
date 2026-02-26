@@ -1,0 +1,11 @@
+.settings
+.project
+.classpath
+target/
+bin/
+test-output/
+node_modules/**
+.orig
+
+/*.jar
+.DS_Store

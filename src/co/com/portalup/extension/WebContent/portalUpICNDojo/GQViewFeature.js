@@ -145,7 +145,7 @@ function(
 				
 						var mimeType = item.mimeType;
 						if(item.mimeType === null || item.mimeType === "") {
-							var filename = "filename." + _me.extractFileExtensionByTextNode(item.name) || "pdf";
+							var filename = "filename." + (_me.extractFileExtensionByTextNode(item.name) ?? "bin");
 							mimeType = _me.getMimeType(filename);
 						}
 						
@@ -254,6 +254,8 @@ function(
     			const ctx = canvas.getContext('2d');
     			const imageData = new ImageData(new Uint8ClampedArray(rgba), canvas.width, canvas.height);
     			ctx.putImageData(imageData, 0, 0);
+				// Reset container
+				dom.byId("viewerContainer").innerHTML = "";
 				dom.byId("viewerContainer").appendChild(canvas);
 			} else if (mimeType === "application/pdf") {
 				const byteCharacters = atob(base64Data);
@@ -523,7 +525,7 @@ function(
 		  };
 		
 		  // Busca el tipo MIME, o usa uno genérico por defecto
-		  return mimeTypes[ext]; //||  "application/pdf"; //"application/octet-stream";
+		  return mimeTypes[ext] || "application/octet-stream";
 		},
 		
 		extractFileExtensionByTextNode: function(text) {
